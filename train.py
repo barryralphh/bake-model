@@ -23,7 +23,7 @@ TEST = {k: [problem(r, k) for _ in range(200)] for k in KINDS}
 held = {q for k in KINDS for q, _ in TEST[k]}
 
 chat = []
-for row in load_dataset("HuggingFaceTB/smol-smalltalk", "all", split="train", streaming=True):
+for row in load_dataset("HuggingFaceTB/smoltalk", "all", split="train", streaming=True):
     chat.append(tok.apply_chat_template(row["messages"], tokenize=False))
     if len(chat) >= 3000: break
 GENERAL, chat = chat[:64], chat[64:]
