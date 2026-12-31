@@ -1,0 +1,21 @@
+name: rsi
+on:
+  push:
+    paths: [rsi.py, .github/workflows/rsi.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rsi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install "transformers==4.48.3" "datasets==3.2.0"
+      - run: python -u rsi.py
+        env:
+          GH_TOKEN: ${{ github.token }}
